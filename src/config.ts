@@ -15,6 +15,7 @@ const schema = z.object({
     .default('false')
     .transform((v) => v === 'true'),
   EMOJIS_ZIP: z.string().default('./assets/Emojis.zip'),
+  EMOJI_GUILD_ID: z.string().optional(),
   BOT_ICON_PATH: z.string().default('./assets/mochireads.png'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info')
 });

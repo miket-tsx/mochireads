@@ -52,12 +52,15 @@ Replace them with final artwork if desired, then set:
 ```env
 EMOJI_UPLOAD=true
 EMOJIS_ZIP=./assets/Emojis.zip
+EMOJI_GUILD_ID=your-home-guild-id
 BOT_ICON_PATH=./assets/mochireads.png
 ```
 
-The bot needs **Manage Expressions** to upload emojis. Existing emoji names are
-reused instead of duplicated. The UI falls back to Unicode when a server does
-not have the custom emoji.
+The bot needs **Manage Expressions** to upload emojis. Set `EMOJI_GUILD_ID` to
+the bot's home/asset guild to upload there only. Discord does not provide a
+global emoji inventory owned by a bot account; custom emojis belong to guilds.
+Existing emoji names are reused instead of duplicated. The UI falls back to
+Unicode when a server does not have the custom emoji.
 
 ## Development
 

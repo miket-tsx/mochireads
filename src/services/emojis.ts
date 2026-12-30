@@ -14,6 +14,15 @@ export class EmojiService {
   ) {}
   async prepare(client: Client<true>): Promise<void> {
     if (!this.config.EMOJI_UPLOAD || !existsSync(this.config.EMOJIS_ZIP)) return;
+    const target = this.config.EMOJI_GUILD_ID ? client.guilds.cache.get(this.config.EMOJI_GUILD_ID) : undefined;
+    if (this.config.EMOJI_GUILD_ID && !target) {
+      this.logger.warn({ guildId: this.config.EMOJI_GUILD_ID }, 'The configured emoji guild is not available');
+      return;
+    }
+    if (target) {
+      await this.uploadToGuild(target);
+      return;
+    }
     for (const guild of client.guilds.cache.values()) await this.uploadToGuild(guild);
   }
   resolve(name: string, fallback: string): string {
