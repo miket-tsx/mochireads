@@ -40,11 +40,12 @@ export const commands = [
 
 export async function registerCommands(client: Client<true>, config: Config, logger: Logger): Promise<void> {
   const rest = new REST({ version: '10' }).setToken(config.DISCORD_TOKEN);
-  const route = config.DISCORD_DEV_GUILD_ID
-    ? Routes.applicationGuildCommands(config.DISCORD_CLIENT_ID, config.DISCORD_DEV_GUILD_ID)
+  const commandGuildId = config.DISCORD_DEV_GUILD_ID ?? config.EMOJI_GUILD_ID;
+  const route = commandGuildId
+    ? Routes.applicationGuildCommands(config.DISCORD_CLIENT_ID, commandGuildId)
     : Routes.applicationCommands(config.DISCORD_CLIENT_ID);
   await rest.put(route, { body: commands });
-  logger.info({ count: commands.length, guild: config.DISCORD_DEV_GUILD_ID ?? 'global' }, 'Registered slash commands');
+  logger.info({ count: commands.length, guild: commandGuildId ?? 'global' }, 'Registered slash commands');
   if (existsSync(config.BOT_ICON_PATH)) {
     try {
       await client.application.edit({ icon: readFileSync(config.BOT_ICON_PATH) });

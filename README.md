@@ -42,7 +42,11 @@ npm start
 ```
 
 For fast command iteration, set `DISCORD_DEV_GUILD_ID`; guild commands update
-immediately. Keep the bot token private.
+immediately. If it is omitted, MochiReads uses `EMOJI_GUILD_ID` for immediate
+registration. Keep the bot token private.
+
+Mentioning the bot produces a short introduction with the project link. Enable
+the **Message Content Intent** in the Developer Portal for this feature.
 
 ### Custom emoji upload
 

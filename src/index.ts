@@ -8,6 +8,7 @@ import { EmojiService } from './services/emojis.js';
 import { Scheduler } from './services/scheduler.js';
 import { registerCommands } from './events/ready.js';
 import { handleInteraction } from './events/interaction.js';
+import { handleMessage } from './events/message.js';
 
 const config = loadConfig();
 const logger = createLogger(config.LOG_LEVEL);
@@ -16,7 +17,7 @@ const mangaDex = new MangaDexClient();
 const aniList = new AniListClient();
 const emojis = new EmojiService(config, logger);
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.MessageContent],
   partials: [Partials.Channel]
 });
 
@@ -31,6 +32,10 @@ client.once('ready', async (readyClient) => {
 
 client.on('interactionCreate', (interaction) => {
   void handleInteraction(interaction, { database, mangaDex, aniList, emojis, logger });
+});
+
+client.on('messageCreate', (message) => {
+  void handleMessage(message).catch((error) => logger.error({ error }, 'Message handling failed'));
 });
 
 async function shutdown(signal: string): Promise<void> {
