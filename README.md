@@ -4,6 +4,8 @@ MochiReads is a warm, polished Discord reading companion for manga, manhwa,
 and manhua. It searches real catalogues, gives spoiler-light recommendations,
 keeps a private reading library, and alerts readers when chapters appear.
 
+**Developer:** Mikey.js
+
 The visual language is built around **#80DBDF** with soft, compact embeds and
 text alongside every emoji for accessibility.
 
