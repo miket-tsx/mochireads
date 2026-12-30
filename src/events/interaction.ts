@@ -50,8 +50,12 @@ async function handleRead(interaction: ChatInputCommandInteraction, deps: Deps):
     return;
   }
   if (subcommand === 'reminders') {
+    const guildId = interaction.guildId ?? 'dm';
+    deps.database.setReminder({ userId: interaction.user.id, guildId, channelId: interaction.channelId, kind: 'chapter', enabled: true });
+    deps.database.setReminder({ userId: interaction.user.id, guildId, channelId: interaction.channelId, kind: 'daily', enabled: true });
     await interaction.reply({
-      content: '🔔 Chapter alerts are enabled per title when you track it. Use the title card’s reminder button to mute or re-enable one.',
+      content:
+        '🔔 Reminders are on for this channel. I’ll post new chapter alerts for your tracked titles and one daily recommendation. Run `/read reminders` here again any time you want to refresh the delivery channel.',
       ephemeral: true
     });
     return;
@@ -82,6 +86,7 @@ async function handleRead(interaction: ChatInputCommandInteraction, deps: Deps):
     const guildId = interaction.guildId ?? 'dm';
     if (subcommand === 'track') {
       deps.database.track(interaction.user.id, guildId, media);
+      deps.database.setReminder({ userId: interaction.user.id, guildId, channelId: interaction.channelId, kind: 'chapter', enabled: true });
       await interaction.editReply({
         content: `📖 Added **${media.title}** to your Reading list. I’ll let you know when new chapters arrive.`,
         embeds: [
