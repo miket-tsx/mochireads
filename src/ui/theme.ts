@@ -24,7 +24,7 @@ export function mediaEmbed(media: Media, emojis: EmojiService, tracked?: Tracked
     .setDescription(truncate(media.description, 700))
     .setFooter({ text: 'MochiReads · Metadata via AniList / MangaDex' });
   if (media.coverUrl) embed.setThumbnail(media.coverUrl);
-  if (media.bannerUrl) embed.setImage(media.bannerUrl);
+  if (media.bannerUrl ?? media.coverUrl) embed.setImage(media.bannerUrl ?? media.coverUrl);
   embed.addFields({
     name: 'Details',
     value: [

@@ -23,7 +23,7 @@ const client = new Client({
 
 const scheduler = new Scheduler({ config, database, mangaDex, aniList, emojis, logger });
 
-client.once('ready', async (readyClient) => {
+client.once('clientReady', async (readyClient) => {
   logger.info({ user: readyClient.user.tag }, 'MochiReads is online');
   await registerCommands(readyClient, config, logger);
   await emojis.prepare(readyClient);

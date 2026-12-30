@@ -21,5 +21,9 @@ export async function handleMessage(message: Message): Promise<void> {
     )
     .setFooter({ text: 'Use /read to start exploring.' });
 
-  await message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
+  await message.reply({
+    content: '🍡 MochiReads · manga, manhwa & manhua discovery, tracking, and chapter alerts.',
+    embeds: [embed],
+    allowedMentions: { repliedUser: false }
+  });
 }
