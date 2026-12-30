@@ -45,6 +45,11 @@ export async function registerCommands(client: Client<true>, config: Config, log
     ? Routes.applicationGuildCommands(config.DISCORD_CLIENT_ID, commandGuildId)
     : Routes.applicationCommands(config.DISCORD_CLIENT_ID);
   await rest.put(route, { body: commands });
+  if (commandGuildId) {
+    // Older builds may have registered the same command globally. Remove that
+    // copy so Discord does not show both a global and guild `/read` command.
+    await rest.put(Routes.applicationCommands(config.DISCORD_CLIENT_ID), { body: [] });
+  }
   logger.info({ count: commands.length, guild: commandGuildId ?? 'global' }, 'Registered slash commands');
   if (existsSync(config.BOT_ICON_PATH)) {
     try {
