@@ -8,6 +8,19 @@ import type { Logger } from 'pino';
 
 export class EmojiService {
   private readonly values = new Map<string, string>();
+  private readonly aliases: Record<string, string> = {
+    mochi: '13827_cinnamonrollsnack',
+    manga: '767424_olocyanbook',
+    manhwa: '67596_bluekawaiicharacter',
+    manhua: '78623_happypudding',
+    read: '767424_olocyanbook',
+    bell: '602826_olocyanbell',
+    quiet: '7544_moonoutline',
+    bookmark: '994826_olocyanpin',
+    completed: '30257_olocyancheckmark',
+    paused: '57410_timer',
+    sparkle: '899948_olocyansparkles'
+  };
   constructor(
     private readonly config: Config,
     private readonly logger: Logger
@@ -49,6 +62,10 @@ export class EmojiService {
       } catch (error) {
         this.logger.warn({ error, guildId: guild.id, name }, 'Could not upload custom emoji');
       }
+    }
+    for (const [alias, uploadedName] of Object.entries(this.aliases)) {
+      const value = this.values.get(uploadedName);
+      if (value) this.values.set(alias, value);
     }
   }
 }
